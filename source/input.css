@@ -80,58 +80,39 @@
     opacity: 1;
     transform: none;
   }
-  /* ── Stepper "Como funciona na prática" ── */
-  .fase-btn .fase-seta {
-    opacity: 0;
-    transform: translateX(-6px);
-    transition: opacity 0.3s, transform 0.3s;
+  /* ── Vídeo "Como funciona na prática" (facade YouTube, lazy) ── */
+  .yt-embed {
+    @apply relative w-full overflow-hidden rounded-card border border-navy-800/10 shadow-soft;
+    aspect-ratio: 16 / 9;
+    background: #12203A;
   }
-  .fase-btn:hover .fase-seta {
-    opacity: 0.5;
-    transform: none;
+  .yt-embed-img {
+    @apply absolute inset-0 h-full w-full object-cover;
   }
-  .fase-btn.is-on {
-    @apply border-navy-800/30 shadow-lift;
+  .yt-embed-play {
+    @apply absolute inset-0 grid h-full w-full place-items-center border-0 p-0 m-0 cursor-pointer transition-colors;
+    background: rgba(12, 21, 38, 0.25);
   }
-  .fase-btn.is-on .fase-seta {
-    opacity: 1;
-    transform: none;
+  .yt-embed-play:hover,
+  .yt-embed-play:focus-visible {
+    background: rgba(12, 21, 38, 0.4);
   }
-
-  .etapa {
-    display: none;
+  .yt-embed-play-ring {
+    @apply grid h-[76px] w-[76px] place-items-center rounded-full bg-white/95 shadow-soft transition-transform;
   }
-  .etapa.is-on {
-    display: block;
-    animation: etapaEntra 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .yt-embed-play:hover .yt-embed-play-ring,
+  .yt-embed-play:focus-visible .yt-embed-play-ring {
+    transform: scale(1.06);
   }
-  [data-dir='prev'] .etapa.is-on {
-    animation-name: etapaEntraVolta;
+  .yt-embed-play-icon {
+    @apply ml-[3px] h-[26px] w-[26px] fill-navy-800;
   }
-  .etapa.is-on .etapa-itens > li,
-  .etapa.is-on .caso {
-    animation: itemEntra 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .yt-embed iframe {
+    @apply absolute inset-0 h-full w-full border-0;
   }
-  .etapa.is-on .etapa-itens > li:nth-child(1) { animation-delay: 0.10s; }
-  .etapa.is-on .etapa-itens > li:nth-child(2) { animation-delay: 0.16s; }
-  .etapa.is-on .etapa-itens > li:nth-child(3) { animation-delay: 0.22s; }
-  .etapa.is-on .etapa-itens > li:nth-child(4) { animation-delay: 0.28s; }
-  .etapa.is-on .caso { animation-delay: 0.30s; }
-
-  .ilo {
-    opacity: 0;
-    transform: scale(0.92) rotate(-1.5deg);
-    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    pointer-events: none;
-  }
-  .ilo.is-on {
-    opacity: 1;
-    transform: none;
-  }
-  .ponto {
-    border: 0;
-    padding: 0;
-    cursor: pointer;
+  @media (max-width: 639px) {
+    .yt-embed-play-ring { @apply h-14 w-14; }
+    .yt-embed-play-icon { @apply ml-0.5 h-5 w-5; }
   }
 
   /* Slot de foto real — substituir pelo <img> definitivo */
@@ -172,25 +153,9 @@
   }
 }
 
-@keyframes etapaEntra {
-  from { opacity: 0; transform: translateX(26px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes etapaEntraVolta {
-  from { opacity: 0; transform: translateX(-26px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes itemEntra {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none; }
   .animate-floaty, .animate-pulseRing, .animate-marquee { animation: none !important; }
-  .etapa.is-on,
-  .etapa.is-on .etapa-itens > li,
-  .etapa.is-on .caso { animation: none !important; }
-  .ilo { transition: opacity 0.2s linear; transform: none !important; }
+  .yt-embed-play, .yt-embed-play-ring { transition: none; }
 }

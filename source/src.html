@@ -34,6 +34,8 @@ src="https://www.facebook.com/tr?id=1936803167485694&ev=PageView&noscript=1"
 <meta property="og:image" content="https://www.escolalumiarpocos.com.br/og-lumiar-pocos.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="FAVICON_SRC" type="image/svg+xml">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preload" href="assets/fonts/MalvaBlack.sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/MalvaRegular.sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="out.css">
@@ -201,7 +203,27 @@ src="https://www.facebook.com/tr?id=1936803167485694&ev=PageView&noscript=1"
   </div>
 </section>
 
-PROCESSO_PROJETOS
+<!-- ══════════════════════════ COMO FUNCIONA NA PRÁTICA ══════════════════════════ -->
+<section id="projetos" class="cv-auto relative overflow-hidden bg-white py-20 sm:py-28" style="contain-intrinsic-size:auto 760px">
+  <div class="pointer-events-none absolute -left-32 top-1/3 h-[420px] w-[420px] rounded-full bg-leaf-500/5 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-32 top-2/3 h-[420px] w-[420px] rounded-full bg-sun-600/5 blur-3xl" aria-hidden="true"></div>
+
+  <div class="wrap relative">
+    <div class="reveal max-w-3xl">
+      <p class="eyebrow">Como funciona na prática</p>
+      <h2 class="h-section mt-3 text-balance">“Mas se é tudo por projeto, como meu filho aprende o conteúdo?”</h2>
+      <p class="lead mt-5">É a pergunta que mais ouvimos nas visitas — e ela merece uma resposta concreta. Assista ao vídeo abaixo e veja, na prática, como o interesse de um estudante vira projeto, currículo e aprendizagem real.</p>
+    </div>
+
+    <div class="reveal mt-10 yt-embed" data-yt-facade data-yt-id="aJ6ZyjkjG4M">
+      <img class="yt-embed-img" src="https://i.ytimg.com/vi/aJ6ZyjkjG4M/sddefault.jpg" srcset="https://i.ytimg.com/vi/aJ6ZyjkjG4M/hqdefault.jpg 480w, https://i.ytimg.com/vi/aJ6ZyjkjG4M/sddefault.jpg 640w, https://i.ytimg.com/vi/aJ6ZyjkjG4M/maxresdefault.jpg 1280w" sizes="(min-width:1024px) 960px, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Vídeo da Escola Lumiar Poços de Caldas: Mas se é tudo por projeto, como meu filho aprende o conteúdo?">
+      <button type="button" class="yt-embed-play" aria-label="Assistir ao vídeo: Mas se é tudo por projeto, como meu filho aprende o conteúdo?">
+        <span class="yt-embed-play-ring"><svg class="yt-embed-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════════════════ BLOCO 2 · SELETOR DE CICLOS ══════════════════════════ -->
 <section id="ciclos" class="cv-auto relative bg-cream-100 py-20 sm:py-28" style="contain-intrinsic-size:auto 1200px">
   <div class="wrap">
@@ -333,7 +355,27 @@ FOOTER
 
 SCHEMA_JSON
 SCRIPT_JS
-PROCESSO_JS
+<script>
+(function () {
+  'use strict';
+  var facades = document.querySelectorAll('[data-yt-facade]');
+  if (!facades.length) return;
+
+  facades.forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.dataset.ytId;
+      var titulo = el.querySelector('img').alt;
+      var ifr = document.createElement('iframe');
+      ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      ifr.title = titulo;
+      ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      ifr.allowFullscreen = true;
+      el.innerHTML = '';
+      el.appendChild(ifr);
+    }, { once: true });
+  });
+})();
+</script>
 
 </body>
 </html>
